@@ -1,0 +1,77 @@
+Create a single-page responsive web application that connects to a specific Google Calendar associated with a person named Gaston, and displays in Spanish whether he should be at work or in class based on today's schedule.
+
+🔧 Technical Stack:
+
+Frontend: React or Angular (preferred)
+
+Backend: C# with .NET
+
+Design: Modern dark UI, responsive on desktop and mobile
+
+🔒 Security & Privacy:
+
+Do not expose personal calendar identifiers or event content unnecessarily.
+
+Minimize data fetched from the calendar — only what’s needed for today.
+
+Focus on privacy-by-design: avoid verbose logging, external analytics, or revealing internal calendar structure.
+
+📅 Core Functionality:
+
+Connect to a private Google Calendar and read today’s events.
+
+All events are categorized as either:
+
+"Trabajo" (Work)
+
+"Estudio" (Study)
+
+🖥️ User Interface:
+
+Display a message and color-coded indicator based on Gaston's schedule for today:
+
+✅ Case 1: Gaston is currently at work
+
+Show a green indicator
+
+Message: "Gaston debería estar trabajando ahora mismo."
+
+Also show: "Horario de trabajo hoy: [hora_inicio] - [hora_fin]"
+
+🟡 Case 2: Gaston is not working, but is currently in class
+
+Show a yellow indicator
+
+Message: "Gaston no está trabajando ahora mismo, pero debería estar en la universidad."
+
+Also show today's "Trabajo" schedule if one exists:
+"Horario de trabajo hoy: [hora_inicio] - [hora_fin]"
+
+⚪ Case 3: Gaston is neither working nor studying at this moment
+
+Show a neutral/gray indicator
+
+If a "Trabajo" event exists today:
+
+Show: "Gaston no está trabajando ahora mismo."
+Show: "Horario de trabajo hoy: [hora_inicio] - [hora_fin]"
+
+If there is no "Trabajo" event today:
+
+Show: "Gaston no trabaja hoy."
+
+🌐 Language & Localization:
+
+All text and UI should be in Spanish
+
+Use date and time formatting appropriate for Spanish-speaking users (e.g., 24-hour time, dd/MM/yyyy date format)
+
+⚙️ Additional Notes:
+
+Keep the page minimalist: just the message, the indicator, and the time if applicable.
+
+No login functionality is required, but calendar access should be handled securely via server-side tokens if applicable.
+
+Use CSS animations subtly to enhance modern look (e.g., fade-in on load).
+
+Prioritize accessibility and performance — avoid heavy libraries unless necessary.
