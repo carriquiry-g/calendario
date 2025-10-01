@@ -15,7 +15,21 @@ public class StatusService
 
     public async Task<StatusResponse> GetCurrentStatusAsync()
     {
-        var events = await _calendarService.GetTodayEventsAsync();
+        var (events, isAvailable) = await _calendarService.GetTodayEventsAsync();
+        
+        if (!isAvailable)
+        {
+            _logger.LogWarning("Calendar is not available. Returning unavailable status.");
+            return new StatusResponse
+            {
+                Status = "calendario_no_disponible",
+                Message = "No se puede conectar al calendario de Gaston en este momento.",
+                WorkSchedule = "",
+                ColorIndicator = "gray",
+                CalendarAvailable = false
+            };
+        }
+
         var now = DateTime.Now;
 
         var trabajoEvent = events.FirstOrDefault(e => e.EventType == "Trabajo");
@@ -38,7 +52,8 @@ public class StatusService
                 Status = "trabajando",
                 Message = "Gaston debería estar trabajando ahora mismo.",
                 WorkSchedule = $"Horario de trabajo hoy: {currentTrabajoEvent.Start:HH:mm} - {currentTrabajoEvent.End:HH:mm}",
-                ColorIndicator = "green"
+                ColorIndicator = "green",
+                CalendarAvailable = true
             };
         }
 
@@ -53,7 +68,8 @@ public class StatusService
                 Status = "estudiando",
                 Message = "Gaston no está trabajando ahora mismo, pero debería estar en la universidad.",
                 WorkSchedule = workScheduleMessage,
-                ColorIndicator = "yellow"
+                ColorIndicator = "yellow",
+                CalendarAvailable = true
             };
         }
 
@@ -64,7 +80,8 @@ public class StatusService
                 Status = "libre",
                 Message = "Gaston no está trabajando ahora mismo.",
                 WorkSchedule = $"Horario de trabajo hoy: {trabajoEvent.Start:HH:mm} - {trabajoEvent.End:HH:mm}",
-                ColorIndicator = "gray"
+                ColorIndicator = "gray",
+                CalendarAvailable = true
             };
         }
 
@@ -73,7 +90,8 @@ public class StatusService
             Status = "libre",
             Message = "Gaston no trabaja hoy.",
             WorkSchedule = "",
-            ColorIndicator = "gray"
+            ColorIndicator = "gray",
+            CalendarAvailable = true
         };
     }
 }

@@ -14,7 +14,7 @@ function App() {
 
   const fetchStatus = async () => {
     try {
-      const response = await fetch('http://localhost:8080/api/status')
+      const response = await fetch('/api/status')
       if (!response.ok) {
         throw new Error('Error al obtener el estado')
       }
@@ -76,7 +76,7 @@ function App() {
           <div className="error">
             <h2>Error</h2>
             <p>{error}</p>
-            <p className="note">Asegúrate de que el backend esté ejecutándose en el puerto 8080</p>
+            <p className="note">Por favor, recarga la página o verifica la conexión</p>
           </div>
         </div>
       </div>
@@ -93,6 +93,13 @@ function App() {
             <div className="current-date">{getCurrentDate()}</div>
           </div>
         </div>
+        
+        {status && !status.calendarAvailable && (
+          <div className="calendar-warning">
+            ⚠️ El calendario no está disponible en este momento. 
+            Es posible que necesite configurarse la conexión con Google Calendar.
+          </div>
+        )}
         
         <div className="status-card">
           <div className={`indicator ${getIndicatorClass()}`}></div>

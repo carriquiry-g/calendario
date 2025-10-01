@@ -14,7 +14,7 @@ public class GoogleCalendarService
         _httpClient = httpClientFactory.CreateClient("GoogleCalendar");
     }
 
-    public async Task<List<CalendarEvent>> GetTodayEventsAsync()
+    public async Task<(List<CalendarEvent> Events, bool IsAvailable)> GetTodayEventsAsync()
     {
         try
         {
@@ -38,14 +38,14 @@ public class GoogleCalendarService
             
             if (!response.IsSuccessStatusCode)
             {
-                _logger.LogWarning($"Google Calendar API returned {response.StatusCode}");
-                return new List<CalendarEvent>();
+                _logger.LogWarning($"Google Calendar API returned {response.StatusCode}. Calendar may not be properly configured.");
+                return (new List<CalendarEvent>(), false);
             }
 
             var content = await response.Content.ReadAsStringAsync();
             var calendarResponse = JsonSerializer.Deserialize<GoogleCalendarResponse>(content);
             
-            return calendarResponse?.Items?.Select(e => new CalendarEvent
+            var events = calendarResponse?.Items?.Select(e => new CalendarEvent
             {
                 Id = e.Id,
                 Summary = e.Summary,
@@ -53,11 +53,13 @@ public class GoogleCalendarService
                 End = ParseDateTime(e.End),
                 EventType = DetermineEventType(e.Summary)
             }).ToList() ?? new List<CalendarEvent>();
+            
+            return (events, true);
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error fetching calendar events");
-            return new List<CalendarEvent>();
+            return (new List<CalendarEvent>(), false);
         }
     }
 

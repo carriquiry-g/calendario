@@ -56,6 +56,18 @@
   text-transform: capitalize;
 }
 
+.calendar-warning {
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: 0.75rem;
+  padding: 1rem 1.5rem;
+  margin-bottom: 2rem;
+  color: #fbbf24;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
 .status-card {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -152,6 +164,11 @@
   
   .current-time {
     font-size: 1.5rem;
+  }
+  
+  .calendar-warning {
+    font-size: 0.875rem;
+    padding: 0.875rem 1.25rem;
   }
   
   .status-card {

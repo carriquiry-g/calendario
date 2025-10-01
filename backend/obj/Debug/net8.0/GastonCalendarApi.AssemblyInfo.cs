@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GastonCalendarApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c98aae8792901f61162d042cd9508e946811141f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+58e3945d19afb1f477e2f6ca5863784eb8b95431")]
 [assembly: System.Reflection.AssemblyProductAttribute("GastonCalendarApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GastonCalendarApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
