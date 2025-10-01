@@ -1,0 +1,173 @@
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.container {
+  width: 100%;
+  max-width: 600px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.time-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.current-time {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+.current-date {
+  font-size: 1rem;
+  color: #a0a0a0;
+  text-transform: capitalize;
+}
+
+.status-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 2.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+.indicator {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  box-shadow: 0 0 20px currentColor;
+  transition: all 0.3s ease;
+}
+
+.indicator-green {
+  background: #4ade80;
+  box-shadow: 0 0 30px #4ade80;
+}
+
+.indicator-yellow {
+  background: #fbbf24;
+  box-shadow: 0 0 30px #fbbf24;
+}
+
+.indicator-gray {
+  background: #9ca3af;
+  box-shadow: 0 0 30px #9ca3af;
+}
+
+.status-content {
+  text-align: center;
+  width: 100%;
+}
+
+.status-message {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #f3f4f6;
+  line-height: 1.4;
+}
+
+.work-schedule {
+  font-size: 1.125rem;
+  color: #d1d5db;
+  margin: 0;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.loading, .error {
+  text-align: center;
+  padding: 3rem;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.loading {
+  font-size: 1.5rem;
+  color: #a0a0a0;
+}
+
+.error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 1rem;
+  color: #fca5a5;
+}
+
+.error h2 {
+  color: #ef4444;
+  margin-bottom: 1rem;
+}
+
+.error .note {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: #9ca3af;
+}
+
+@media (max-width: 640px) {
+  .header h1 {
+    font-size: 2rem;
+  }
+  
+  .current-time {
+    font-size: 1.5rem;
+  }
+  
+  .status-card {
+    padding: 1.5rem;
+  }
+  
+  .indicator {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .status-message {
+    font-size: 1.25rem;
+  }
+  
+  .work-schedule {
+    font-size: 1rem;
+  }
+}
